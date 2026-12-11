@@ -652,7 +652,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set("n", "<leader>s", require('telescope.builtin').lsp_document_symbols,
       { buffer = bufnr, desc = "LSP: [S]ymbol Picker", })
 
+    vim.keymap.set("n", "gs", require('telescope.builtin').lsp_document_symbols,
+      { buffer = bufnr, desc = "LSP: [S]ymbol Picker", })
+
     vim.keymap.set("n", "<leader>S", require('telescope.builtin').lsp_dynamic_workspace_symbols,
+      { buffer = bufnr, desc = "LSP: [S]ymbol Picker (global)", })
+
+    vim.keymap.set("n", "gS", require('telescope.builtin').lsp_dynamic_workspace_symbols,
       { buffer = bufnr, desc = "LSP: [S]ymbol Picker (global)", })
 
     vim.keymap.set("n", "<leader>a", vim.lsp.buf.code_action,
