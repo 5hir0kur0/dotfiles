@@ -291,7 +291,9 @@ pane_frames false
 
 // theme "ansi"
 
-theme "one-half-dark"
+theme "default-light"
+theme_dark "default"
+theme_light "default-light"
 
 // The name of the default layout to load on startup
 // Default: "default"
