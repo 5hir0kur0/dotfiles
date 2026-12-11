@@ -7,7 +7,7 @@
     "editor.fontFamily": "'Iosevka Slab', 'Monego', 'monaco', monospace",
     // "editor.fontLigatures": true,
     "editor.fontLigatures": "'calt', 'liga', 'dlig', 'ss07'",
-    "editor.fontSize": 18,
+    "editor.fontSize": 16,
     "editor.stickyScroll.enabled": true,
     "editor.bracketPairColorization.enabled": true,
     "editor.guides.bracketPairs": "active",
@@ -19,6 +19,7 @@
     "editor.cursorBlinking": "smooth",
     "editor.linkedEditing": true,
     "editor.mouseWheelZoom": true,
+    "editor.wordWrapIndicator": true,
     //
     // -------------
     // Git Settings:
@@ -43,6 +44,7 @@
     "workbench.commandPalette.history": 100,
     "workbench.browser.searchEngine": "duckduckgo",
     "workbench.experimental.modernUI": true,
+    "workbench.startupEditor": "none",
     //
     // -------------
     // VIM Settings:
@@ -162,6 +164,26 @@
             ]
         },
         {
+            // Go to Symbol in Editor (Ctrl+Shift+O)
+            "before": [
+                "g",
+                "s"
+            ],
+            "commands": [
+                "workbench.action.gotoSymbol"
+            ]
+        },
+        {
+            // Go to Symbol in Workspace (Ctrl+T)
+            "before": [
+                "g",
+                "S"
+            ],
+            "commands": [
+                "workbench.action.showAllSymbols"
+            ]
+        },
+        {
             "before": [
                 "<leader>",
                 "<leader>",
@@ -178,7 +200,52 @@
             "commands": [
                 "workbench.action.showCommands"
             ]
-        }
+        },
+        {
+            "before": [
+                "Q"
+            ],
+            "commands": [
+                "editor.action.insertCursorBelow"
+            ]
+        },
+        {
+            "before": [
+                "z",
+                "q",
+                "*"
+            ],
+            "commands": [
+                "editor.action.selectHighlights"
+            ]
+        }, // then `c`
+        {
+            "before": [
+                "]",
+                "C"
+            ],
+            "commands": [
+                "editor.action.focusNextCursor"
+            ]
+        },
+        {
+            "before": [
+                "[",
+                "C"
+            ],
+            "commands": [
+                "editor.action.focusPreviousCursor"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "Q"
+            ],
+            "commands": [
+                "cursorUndo"
+            ]
+        },
     ],
     "vim.visualModeKeyBindingsNonRecursive": [
         // {
@@ -208,9 +275,37 @@
             "commands": [
                 "inlineChat.start"
             ]
+        },
+        {
+            "before": [
+                "Q"
+            ],
+            "commands": [
+                "editor.action.insertCursorAtEndOfEachLineSelected"
+            ]
+        },
+        {
+            "before": [
+                "z",
+                "q",
+                "*"
+            ],
+            "commands": [
+                "editor.action.selectHighlights"
+            ]
+        },
+    ],
+    "vim.insertModeKeyBindings": [
+        {
+            "before": [
+                "j",
+                "k"
+            ],
+            "after": [
+                "<Esc>"
+            ]
         }
     ],
-    "vim.insertModeKeyBindings": [],
     // disable vim bindings for some common VS Code shortcuts
     "vim.handleKeys": {
         "<C-j>": false,
@@ -311,7 +406,7 @@
     "terminal.integrated.smoothScrolling": true,
     "terminal.integrated.mouseWheelZoom": true,
     "terminal.integrated.fontLigatures.enabled": true,
-    "terminal.integrated.fontSize": 20,
+    "terminal.integrated.fontSize": 18,
     "terminal.integrated.fontFamily": "'Iosevka Term Slab', 'Iosevka NF', 'Monego', 'monaco', monospace",
     "terminal.integrated.fontLigatures.featureSettings": "\"calt\" on, \"ss07\" on, \"liga\" on, \"dlig\" on",
     "terminal.integrated.gpuAcceleration": "off",
@@ -335,6 +430,19 @@
     "chat.fontFamily": "'Noto Serif', 'Noto Serif CJK JP', serif",
     "chat.mcp.gallery.enabled": true,
     "chat.unifiedAgentsBar.enabled": true,
+    // Agent/chat terminals use bash; interactive terminals keep nu.
+    "chat.tools.terminal.terminalProfile.linux": {
+        "path": "bash"
+    },
+    "chat.agent.sandbox.enabled": "on",
+    "chat.agent.sandbox.network.allowNetwork": true,
+    "chat.defaultConfiguration": {
+        "approvals": "assisted"
+    },
+    "chat.htmlPreview.enabled": true,
+    "chat.nativeComponents.enabled": true,
+    "chat.agent.sandbox.network.allowLocalNetwork": true,
+    "chat.viewSessions.orientation": "stacked",
     //
     // ---------------
     // Files Settings:
@@ -452,9 +560,9 @@
     //
     "debug.toolBarLocation": "docked",
     "diffEditor.experimental.showMoves": true,
-    "diffEditor.renderSideBySide": true,
     "diffEditor.hideUnchangedRegions.enabled": true,
-    "diffEditor.useInlineViewWhenSpaceIsLimited": false
+    "diffEditor.renderSideBySide": true,
+    "diffEditor.useInlineViewWhenSpaceIsLimited": true,
     "breadcrumbs.enabled": false,
     "github.copilot.enable": {
         "*": true,
@@ -620,20 +728,17 @@
         "timeout": true,
         "pushd": true,
         "strings": true,
-        "uniq": true
+        "uniq": true,
+        "coredumpctl": true,
+        "git remote": true
     },
-    "chat.plugins.marketplaces": [
-        "github/copilot-plugins",
-        "github/awesome-copilot#marketplace",
-        "obra/superpowers-marketplace",
-        "DietrichGebert/ponytail",
-        "obra/superpowers"
-    ],
     "chat.tools.urls.autoApprove": {
-        "https://code.visualstudio.com": true,
-        "https://github.com/microsoft/vscode/wiki/*": true,
         "https://*": true,
         "file:": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://raw.githubusercontent.com": {
             "approveRequest": true,
             "approveResponse": false
         }
@@ -642,38 +747,31 @@
     "chat.tools.terminal.ignoreDefaultAutoApproveRules": false,
     "agents.voice.liveTranscript": true,
     "agents.voice.showTranscript": true,
-    "chat.agent.sandbox.fileSystem.linux": {
-        "denyRead": [
-            "/proc",
-            "/sys",
-            "/dev",
-            "/run",
-            "/etc/passwd",
+    "chat.agent.sandbox.fileSystem.userConfiguredPaths": {
+        "deniedPaths": [
             "/etc/shadow",
-            "/etc/group",
             "/etc/gshadow",
             "/etc/sudoers",
-            "/etc/sudoers.d"
+            "/etc/sudoers.d",
+            "~/.config/chromium",
+            "~/.config/google-chrome",
+            "~/.config/keepassxc"
         ],
-        "allowRead": [
-            "/etc",
+        "readonlyPaths": [
+            "~/.config",
             "/usr",
-            "/tmp",
+            "/etc",
             "/var",
-            "/lib",
-            "/lib64",
             "/opt",
-            "/sbin",
+            "/run",
+            "~/.copilot/installed-plugins"
+        ],
+        "readwritePaths": [
+            "/tmp",
             "~/code/cstq",
             "~/.cache",
-            "~/Qt",
-        ],
-        "allowWrite": [
-            ".",
-            "~/.cache",
-            "/tmp"
-        ],
-        "denyWrite": []
+            "~/Qt"
+        ]
     },
     "chat.tools.terminal.outputCompaction": true,
     "chat.titleBar.openInAgentsWindow.enabled": false,
@@ -700,14 +798,4 @@
             "path": "/bin/nu"
         }
     },
-    "terminal.integrated.defaultProfile.linux": "nu",
-    // Agent/chat terminals use bash; interactive terminals keep nu.
-    "chat.tools.terminal.terminalProfile.linux": {
-        "path": "bash"
-    },
-    "chat.agent.sandbox.enabled": "on",
-    "editor.wordWrapIndicator": true,
-    "inlineChat.defaultModel": "GPT-6 Astra (copilot)",
-    "chat.viewSessions.orientation": "stacked",
-    "chat.agent.sandbox.network.allowNetwork": true,
 }
